@@ -31,6 +31,14 @@ La documentation complète est dans le [wiki](https://github.com/Kazafk/mikanomi
 - [Limites connues](https://github.com/Kazafk/mikanomimic/wiki/Limites-connues)
 - [Crédits](https://github.com/Kazafk/mikanomimic/wiki/Cr%C3%A9dits)
 
+## Contribuer
+
+Les changements passent par des pull requests ; rien n'est poussé directement sur `main`. Le guide pas à pas, pensé pour débuter avec Claude, est dans [CONTRIBUTING.md](CONTRIBUTING.md). Les consignes pour l'agent sont dans [CLAUDE.md](CLAUDE.md) et les outils de vérification dans [tools/](tools/).
+
+## Licence
+
+Code sous [licence MIT](LICENSE). Les illustrations représentent des personnages de *Frieren* et ne sont pas couvertes par cette licence.
+
 ## Crédits
 
 - Illustrations générées par IA avec Gemini, puis détourées, découpées et animées à la main en CSS.
