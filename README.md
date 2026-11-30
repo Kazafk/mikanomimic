@@ -22,7 +22,7 @@ La documentation complète est dans le [wiki](https://github.com/Kazafk/mikanomi
 - [L'équipe](https://github.com/Kazafk/mikanomimic/wiki/L'%C3%A9quipe)
 - [Le grimoire](https://github.com/Kazafk/mikanomimic/wiki/Le-grimoire)
 - [Étages, élites et boss](https://github.com/Kazafk/mikanomimic/wiki/%C3%89tages%2C-%C3%A9lites-et-boss)
-- [New Game+](https://github.com/Kazafk/mikanomimic/wiki/New-Game%2B)
+- [New Game+](https://github.com/Kazafk/mikanomimic/wiki/New-Game-Plus)
 - [Succès](https://github.com/Kazafk/mikanomimic/wiki/Succ%C3%A8s)
 - [Confort de jeu](https://github.com/Kazafk/mikanomimic/wiki/Confort-de-jeu)
 - [Sauvegarde](https://github.com/Kazafk/mikanomimic/wiki/Sauvegarde)
