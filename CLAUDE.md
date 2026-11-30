@@ -44,7 +44,7 @@ Ordre du fichier : `<style>` (thèmes, mise en page, animations), le HTML (colon
 | `S` / `fresh()` / `adopt(o)` | État du jeu, état neuf, validation et migration d'une sauvegarde |
 | `maxHP`, `clickDmg`, `hitDmg`, `chance`, `cost`, `nm` | Formules |
 | `open`, `attack`, `defeat`, `realChest`, `learn` | Déroulement d'un combat |
-| `ngPlus`, `bless` | New Game+ |
+| `ngPlus`, `bless`, `nm`, `nmm` | New Game+. `nm()` multiplie l'or et l'XP (×2 par boucle), `nmm()` les PV et dégâts des mimics (×1,25 par boucle, plafonné selon les bénédictions pour que l'étage 1 reste battable) |
 | `autoBuy`, `autoClick` | Automatismes |
 | `step(dt)`, `tick()` | Boucle de jeu : `tick` toutes les 100 ms, rattrapage silencieux de l'absence (2 h max) |
 | `render()` | Affichage. Utilise `N`, `T`, `W`, `D`, `C`, qui n'écrivent dans le DOM que si la valeur change |
@@ -72,7 +72,7 @@ L'état `S` est enregistré dans `localStorage` sous la clé `vraicoffre`. Des j
 node tools/sim.js index.html 2 rand 4
 ```
 
-Cela joue 2 parties, sorts choisis au hasard, 4 boucles dont 3 New Game+ ; compter une à deux minutes. Repères actuels : première partie 19 à 28 min, 15 à 45 défaites, étage final 200 à 260 ; chaque New Game+ 15 à 25 min, 25 à 45 défaites, environ 1 100 niveaux achetés par boucle. Lance-le avant et après ta modification et donne les deux résultats dans la PR. Les résultats varient d'une partie à l'autre : ne conclus pas sur une seule.
+Cela joue 2 parties, sorts choisis au hasard, 4 boucles dont 3 New Game+ ; compter une à deux minutes. Repères actuels : première partie 19 à 28 min, 15 à 45 défaites, étage final 200 à 260 ; chaque New Game+ 13 à 18 min, 15 à 45 défaites, environ 1 100 niveaux achetés par boucle. Lance-le avant et après ta modification et donne les deux résultats dans la PR. Les résultats varient d'une partie à l'autre : ne conclus pas sur une seule.
 
 **Affichage** — sers le dossier puis ouvre la page :
 
