@@ -363,7 +363,7 @@ const UP=[
  {k:"ultS",n:"Ultime de Stark",d:()=>"Endurance pleine : "+ULTX+"× les dégâts/s de Stark d’un coup."+(S.up.ultS?" Recharge en "+fmt(20/enduRate())+" s":""),b:300,mx:999},
  {k:"luck",n:"Prière à la statue de Himmel",d:()=>"+0,2 point de chance de vrai coffre par niveau",b:400,mx:20}
 ];
-const fresh=()=>({v:4,gold:0,opens:0,kills:0,stage:1,sk:0,best:1,cap:0,capK:0,deaths:0,real:0,plus:0,php:50,mana:0,endu:0,dry:0,relics:0,bossBest:0,bossKills:0,bw:0,bf:0,time:0,bestTime:0,fin:0,finS:1,finBest:0,roi:0,
+const fresh=()=>({v:4,gold:0,opens:0,kills:0,stage:1,sk:0,best:1,cap:0,capK:0,deaths:0,real:0,plus:0,php:50,mana:0,endu:0,dry:0,relics:0,bossBest:0,bossKills:0,bw:0,bf:0,time:0,bestTime:0,fin:0,finS:1,finBest:0,roi:0,reve:0,
  boss:false,autoBuy:false,snd:false,bm:1,fav:"",t:Date.now(),up:{regen:0,dps:0,auto:0,hp:0,luck:0,ult:0,ultS:0},fern:{lv:1,xp:0},stark:{lv:1,xp:0},sp:{},bl:{dmg:0,hp:0,gold:0,luck:0,xp:0},pend:[],ach:{}});
 const num=(x,d)=>typeof x==="number"&&isFinite(x)&&x>=0?x:d;
 function adopt(o){
@@ -381,12 +381,12 @@ function adopt(o){
  for(const k in s.ach)s.ach[k]=1;
  s.pend=Array.isArray(o.pend)?o.pend.filter(p=>Array.isArray(p)&&CHO.includes(p[0])&&CHO.includes(p[1])).map(p=>[p[0],p[1]]).slice(0,8):[];
  s.fav=CHO.includes(s.fav)?s.fav:"";s.boss=!!s.boss;s.autoBuy=!!s.autoBuy;s.snd=!!s.snd;s.bm=[0,1,10].includes(s.bm)?s.bm:1;
- s.fin=s.fin===1&&s.bl.luck>=FLEURS?1:0;s.finS=Math.max(1,Math.floor(num(s.finS,1)));s.finBest=Math.floor(s.finBest);s.roi=Math.floor(s.roi);
+ s.fin=s.fin===1&&s.bl.luck>=FLEURS?1:0;s.finS=Math.max(1,Math.floor(num(s.finS,1)));s.finBest=Math.floor(s.finBest);s.roi=Math.floor(s.roi);s.reve=[1,2].includes(s.reve)?s.reve:0;
  s.t=num(s.t,Date.now());s.v=4;return s}
 let S=fresh();
 try{const r=localStorage.getItem(KEY);if(r)S=adopt(JSON.parse(r))}catch(e){S=fresh()}
-let mimic=null,clk=0,lockUntil=0,autoAcc=0,logT=0,hAcc=0,lastHF=0,lastDF=0,fAcc=0,ngp=false,blOpts=[];
-const isPaused=()=>ngp||clk<lockUntil;
+let mimic=null,clk=0,lockUntil=0,autoAcc=0,logT=0,hAcc=0,lastHF=0,lastDF=0,fAcc=0,ngp=false,reve=false,blOpts=[];
+const isPaused=()=>ngp||reve||clk<lockUntil;
 const lock=s=>{lockUntil=clk+s};
 const mult=k=>Math.pow(SP[k].m,S.sp[k]||0);
 const blm=k=>Math.pow(3,S.bl[k]);
@@ -475,7 +475,7 @@ function attack(d,quiet){
   const g=Math.round(5*Math.pow(1.25,st-1)*(0.8+Math.random()*0.4)*mult("midas")*blm("gold")*(b||r?25:mimic.elite?10:1)*nm());
   S.gold+=g;earned+=g;S.kills++;gainXP(b||r?5:mimic.elite?3:1);float("+"+fmt(g),"var(--gold)");sfx("coin");
   let msg=mimic.name+" vaincu : +"+fmt(g)+COIN;
-  if(S.fin){S.finS++;if(S.finS>S.finBest)S.finBest=S.finS;if(r){S.roi++;msg="Le Mimic Roi-Démon est vaincu ! +"+fmt(g)+COIN;sfx("win");buzz(60)}}
+  if(S.fin){S.finS++;if(S.finS>S.finBest)S.finBest=S.finS;if(r){S.roi++;if(!S.reve)S.reve=1;msg="Le Mimic Roi-Démon est vaincu ! +"+fmt(g)+COIN;sfx("win");buzz(60)}}
   else if(b){S.boss=false;S.bf=0;S.bw=0;S.bossKills++;S.stage++;S.sk=0;if(S.stage>S.best)S.best=S.stage;
    if(st>S.bossBest){S.bossBest=st;S.relics++;S.cap=0;msg="Boss vaincu ! +"+pc(RELIC*100)+" points de chance de vrai coffre, +"+fmt(g)+COIN;sfx("win");buzz(60)}}
   else{if(!mimic.bit)S.sk=KPS;else if(S.sk<KPS)S.sk++;if(S.bw>0)S.bw--;if(S.cap&&--S.capK<=0)S.cap=0;
@@ -524,6 +524,11 @@ function enter(){if(S.fin||S.bl.luck<FLEURS)return;ngp=false;$("ov").classList.r
  $("chest").classList.remove("eat","chomp","real");say("Frieren pousse les portes du château du Roi-Démon…",5);checkAch();save();render()}
 function leave(){if(!S.fin)return;S.fin=0;mimic=null;resetAcc();lock(0.5);$("chest").classList.remove("eat","chomp");
  say("Frieren quitte le château. Salle "+S.finS+" atteinte (record : salle "+S.finBest+").",5);save();render()}
+function showReve(){reve=true;$("oic").innerHTML='<img class="si" src="'+IMG.fern+'" alt="">';$("ot").textContent="Ce n’était qu’un rêve…";
+ $("od").textContent="Le Mimic Roi-Démon s’effondre, et le château tout entier se dissipe comme une brume. « Frieren-sama. Il est midi passé. » Fern, les joues gonflées, tire la couverture : Frieren a encore dormi beaucoup trop longtemps. Les coffres, le château, le Roi-Démon… tout n’était qu’un rêve.";
+ const oc=$("oc");oc.innerHTML="";const b=document.createElement("button");b.className="up";b.innerHTML='<span class="tx"><b>Encore cinq minutes…</b><small>Frieren se rendort : la série du château continue</small></span>';b.onclick=wake;oc.appendChild(b);
+ $("ov").classList.add("on");sfx("win");save()}
+function wake(){if(!reve)return;reve=false;S.reve=2;$("ov").classList.remove("on");save();render()}
 function bless(k){if(!ngp||!BL[k])return;
  S.bl[k]++;S.fin=0;S.sp={};S.stage=1;S.sk=0;S.cap=0;S.relics=0;S.bossBest=0;S.boss=false;S.bw=0;S.bf=0;S.dry=0;S.time=0;S.plus++;S.up=fresh().up;S.up.auto=1;S.fern={lv:1,xp:0};S.stark={lv:1,xp:0};S.gold=0;S.mana=0;S.endu=0;S.capK=0;S.php=maxHP();
  mimic=null;resetAcc();lockUntil=0;ngp=false;
@@ -562,7 +567,8 @@ const ACH=[
  {id:"ng3",n:"Mille ans de plus",d:"Lancer 3 New Game+",t:()=>S.plus>=3},
  {id:"fast",n:"Magie éclair",d:"Atteindre 100 % en moins de 20 minutes",t:()=>S.bestTime>0&&S.bestTime<=1200},
  {id:"ch1",n:"Aux portes du château",d:"Entrer dans le château du Roi-Démon",t:()=>S.finBest>=1},
- {id:"roi",n:"Fin du Roi-Démon",d:"Vaincre le Mimic Roi-Démon",t:()=>S.roi>=1}
+ {id:"roi",n:"Fin du Roi-Démon",d:"Vaincre le Mimic Roi-Démon",t:()=>S.roi>=1},
+ {id:"reve",n:"Grasse matinée",d:"Se faire réveiller par Fern",t:()=>S.reve===2}
 ];
 function checkAch(){let n=null;for(const a of ACH)if(!S.ach[a.id]&&a.t()){S.ach[a.id]=1;n=a}if(n){say("Succès débloqué : "+n.n,5);sfx("win")}}
 
@@ -654,6 +660,7 @@ function tick(){
   if(away>=60&&S.opens>o0)say("Pendant votre absence ("+dur(Math.min(away,AWAY))+") : "+fmt(S.opens-o0)+" coffres ouverts, dont "+fmt(S.real-r0)+" vrai"+(S.real-r0>1?"s":"")+".",10);
  }
  step(el);
+ if(S.reve===1&&!ngp&&!reve)showReve();
  if(logT>0){logT-=0.1;if(logT<=0)$("log").textContent=""}
  aT+=0.1;if(aT>=1){aT=0;checkAch()}
  gT+=0.1;if(gT>=5){gRate=(earned-gPrev)/gT;gPrev=earned;gT=0}
@@ -674,12 +681,12 @@ $("shb").onclick=async()=>{const t=shareText();try{if(navigator.share){await nav
  $("shr").open=true;copy(t,"Score copié dans le presse-papiers.")};
 $("exp").onclick=()=>{save();const c=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$("io").value=c;copy(c,"Code de sauvegarde copié. Collez-le sur un autre appareil puis « Importer ».")};
 $("imp").onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($("io").value.trim()))));S=adopt(o);S.t=Date.now();last=Date.now();
-  mimic=null;ngp=false;lockUntil=0;resetAcc();$("ov").classList.remove("on");$("chest").classList.remove("eat","chomp","real");save();render();note("Sauvegarde importée.")}
+  mimic=null;ngp=false;reve=false;lockUntil=0;resetAcc();$("ov").classList.remove("on");$("chest").classList.remove("eat","chomp","real");save();render();note("Sauvegarde importée.")}
  catch(e){note("Code invalide : collez un code obtenu avec « Exporter ».")}};
 let rt=0;
 $("rs").onclick=()=>{
  if(!rt){$("rs").textContent="Appuyez encore pour tout effacer";rt=setTimeout(()=>{rt=0;$("rs").textContent="Recommencer à zéro"},3000);return}
- const snd=S.snd;S=fresh();S.snd=snd;mimic=null;ngp=false;lockUntil=0;resetAcc();$("chest").classList.remove("eat","chomp","real");$("ov").classList.remove("on");save();$("rs").textContent="Recommencer à zéro";clearTimeout(rt);rt=0;render()};
+ const snd=S.snd;S=fresh();S.snd=snd;mimic=null;ngp=false;reve=false;lockUntil=0;resetAcc();$("chest").classList.remove("eat","chomp","real");$("ov").classList.remove("on");save();$("rs").textContent="Recommencer à zéro";clearTimeout(rt);rt=0;render()};
 if(!S.opens)say("Touchez le coffre pour l’ouvrir !",3600);
 render();
 </script>
