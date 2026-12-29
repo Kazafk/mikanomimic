@@ -553,22 +553,30 @@ function autoClick(dt){autoAcc+=autoRate()*dt;let g=0;
 const ACH=[
  {id:"k1",n:"Premier mimic",d:"Vaincre un mimic",t:()=>S.kills>=1},
  {id:"team",n:"Compagnons de route",d:"Recruter Stark, Fern, Sein et Eisen",t:()=>S.up.auto>0&&S.up.dps>0&&S.up.regen>0&&S.up.hp>0},
+ {id:"ult2",n:"Duo de choc",d:"Débloquer les ultimes de Fern et de Stark",t:()=>S.up.ult>0&&S.up.ultS>0},
+ {id:"him",n:"Le héros s’en souvient",d:"Porter la Prière à la statue de Himmel au maximum",t:()=>S.up.luck>=20},
  {id:"r1",n:"Première page",d:"Trouver un vrai coffre",t:()=>S.real>=1},
+ {id:"r1000",n:"Collectionneuse de sorts",d:"Trouver 1 000 vrais coffres",t:()=>S.real>=1000},
  {id:"all",n:"Grimoire complet",d:"Posséder les cinq sorts à la fois",t:()=>Object.keys(SP).every(k=>S.sp[k]>0)},
  {id:"d10",n:"暗いよ、怖いよ！",d:"Être recrachée 10 fois",t:()=>S.deaths>=10},
+ {id:"d100",n:"Incorrigible",d:"Être recrachée 100 fois",t:()=>S.deaths>=100},
  {id:"s25",n:"Exploratrice",d:"Atteindre l’étage 25",t:()=>S.best>=25},
  {id:"s50",n:"Donjon profond",d:"Atteindre l’étage 50",t:()=>S.best>=50},
  {id:"s100",n:"Abysses",d:"Atteindre l’étage 100",t:()=>S.best>=100},
+ {id:"s200",n:"Au bout du donjon",d:"Atteindre l’étage 200",t:()=>S.best>=200},
  {id:"b1",n:"Tueuse de boss",d:"Vaincre un grand mimic",t:()=>S.bossKills>=1},
  {id:"b5",n:"Chasseuse de reliques",d:"Vaincre 5 grands mimics",t:()=>S.bossKills>=5},
  {id:"k1000",n:"Mille mimics",d:"Vaincre 1 000 mimics",t:()=>S.kills>=1000},
  {id:"c50",n:"À mi-chemin",d:"Atteindre 50 % de chance de vrai coffre",t:()=>chance()>=0.5},
  {id:"ng1",n:"Voyage sans fin",d:"Lancer un New Game+",t:()=>S.plus>=1},
  {id:"ng3",n:"Mille ans de plus",d:"Lancer 3 New Game+",t:()=>S.plus>=3},
+ {id:"ng10",n:"Une décennie d’aventure",d:"Lancer 10 New Game+",t:()=>S.plus>=10},
+ {id:"bl5",n:"Cinq bénédictions",d:"Recevoir chaque bénédiction au moins une fois",t:()=>Object.keys(BL).every(k=>S.bl[k]>0)},
  {id:"fast",n:"Magie éclair",d:"Atteindre 100 % en moins de 20 minutes",t:()=>S.bestTime>0&&S.bestTime<=1200},
  {id:"ch1",n:"Aux portes du château",d:"Entrer dans le château du Roi-Démon",t:()=>S.finBest>=1},
+ {id:"ch100",n:"Au cœur du château",d:"Atteindre la salle 100 du château du Roi-Démon",t:()=>S.finBest>=100},
  {id:"roi",n:"Fin du Roi-Démon",d:"Vaincre le Mimic Roi-Démon",t:()=>S.roi>=1},
- {id:"reve",n:"Grasse matinée",d:"Se faire réveiller par Fern",t:()=>S.reve===2}
+ {id:"reve",n:"Grasse matinée",d:"Se faire réveiller par Fern",sec:1,t:()=>S.reve===2}
 ];
 function checkAch(){let n=null;for(const a of ACH)if(!S.ach[a.id]&&a.t()){S.ach[a.id]=1;n=a}if(n){say("Succès débloqué : "+n.n,5);sfx("win")}}
 
@@ -628,7 +636,8 @@ function render(){
   const dis=mx||S.gold<b.t;if(o.b.disabled!==dis)o.b.disabled=dis});
  for(const k in SP){const l=S.sp[k]||0,o=spEls[k];C(o.d,"off",!l);
   N(o.lv,l?"— niveau "+l+" ("+(k==="fortune"?"+"+pc(l*FORT*100)+" pt":"×"+fmt(mult(k)))+")":"— pas encore trouvé")}
- let na=0;for(const a of ACH){const on=!!S.ach[a.id];if(on)na++;C(achEls[a.id],"on",on)}
+ let na=0;for(const a of ACH){const on=!!S.ach[a.id];if(on)na++;C(achEls[a.id],"on",on);
+  if(a.sec)H(achEls[a.id].firstChild,on?"<b>"+a.n+"</b><small>"+a.d+"</small>":"<b>Succès secret</b><small>À découvrir en jouant</small>")}
  T("acht","Succès ("+na+"/"+ACH.length+")");
 }
 function save(){try{S.t=Date.now();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
